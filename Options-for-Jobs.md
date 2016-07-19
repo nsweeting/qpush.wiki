@@ -25,7 +25,7 @@ If you do not wish to run the job immediately, you can set a start time. The job
 ####cron
 If you would like to run the job at repeated intervals, we can provide the job with a cron expression. This must be in string format. For example, we could run a job every minute:
 
-`cron: '* * * * *`
+`cron: '* * * * *'`
 
 ####retry_max
 We can set the max number of retries that our job will perform if it fails. The default max is 10. Must be in integer format. For example:
