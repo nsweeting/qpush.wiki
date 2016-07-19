@@ -20,7 +20,7 @@ The priority of the job. By default, QPush provides 5 levels of priority, with 1
 ####start_at
 If you do not wish to run the job immediately, you can set a start time. The job will be queued in the delay pool until its start time. The start time must be in unix time format. For example, we could run a job in an hour from now:
 
-`start_time: Time.now.to_i + 3600`
+`start_at: Time.now.to_i + 3600`
 
 ####cron
 If you would like to run the job at repeated intervals, we can provide the job with a cron expression. This must be in string format. For example, we could run a job every minute:
