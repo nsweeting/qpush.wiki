@@ -1,5 +1,3 @@
-#Options for Jobs
-
 The following options are available when queuing a job. The only one that is required is 'klass'.
 
 ####klass
