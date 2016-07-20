@@ -17,6 +17,11 @@ The priority of the job. By default, QPush provides 5 levels of priority, with 1
 
 `priority: 1`
 
+####namespace
+The namespace to place this job under. Only the servers that are operating under this namespace will be able to pick the job up. The default namespace is 'default'. This must be a string. For example:
+
+`namespace: 'mail'`
+
 ####start_at
 If you do not wish to run the job immediately, you can set a start time. The job will be queued in the delay pool until its start time. The start time must be in unix time format. For example, we could run a job in an hour from now:
 
