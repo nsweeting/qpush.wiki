@@ -17,7 +17,7 @@ We can modify any of these by providing a config file during the launch of a QPu
 
 ```ruby
 # QPush server configuration
-QPush.configure do |config|
+QPush::Server.configure do |config|
   config.redis_url = ENV['REDIS_URL']
   config.redis_pool = 10
   config.jobs_path = '/path/to/jobs'
