@@ -7,13 +7,8 @@ There are a number of configuration options available for our server. Below is a
   database_url: ENV['DATABASE_URL'],
   redis_pool: 10,
   database_pool: 10,
-  workers: 2,
-  namespace: 'default',
-  queue_threads: 2,
-  perform_threads: 2,
-  delay_threads: 1,
-  priorities: 5,
-  jobs_path: '/jobs'
+  jobs_path: '/jobs',
+  workers: [ QPush::Server::WorkerConfig.new ]
 }
 ```
 We can modify any of these by providing a config file during the launch of a QPush server.
@@ -26,7 +21,6 @@ QPush.configure do |config|
   config.redis_url = ENV['REDIS_URL']
   config.redis_pool = 10
   config.jobs_path = '/path/to/jobs'
-  config.workers = 5
   # etc...
   # ...
   # ...
@@ -47,8 +41,11 @@ The address of your relational database, with username and password included. Th
 ####database_pool
 The number of connections to our relational database server to make available. This is only required for QPush servers.
 
+####jobs_path
+The path, relative to the process working directory that we place our jobs under. Upon launch, the QPush server will 'require' all the files within this folder - as well as all its subfolders. This is only required for QPush servers.
+
 ####workers
-The number of workers to fork for our server. Each fork runs as a different process. This is only required for QPush servers.
+The number of workers to fork for our server. Each fork runs as a different process. This is only required for QPush servers. This must be an Array of WorkerConfig objects.
 
 ####queue_threads
 Within each worker, a number of threads are created. When a job is first queued, it is placed in a general queue. The general queue will determine the job priority, start time, etc, and reposition it in the appropriate place. This is only required for QPush servers.
@@ -73,6 +70,3 @@ QPush.job(klass: 'MailJob', namespace: 'mail')
 
 ####priorities
 The number of priority levels to provide. This is only required for QPush servers.
-
-####jobs_path
-The path, relative to the process working directory that we place our jobs under. Upon launch, the QPush server will 'require' all the files within this folder - as well as all its subfolders. This is only required for QPush servers.
