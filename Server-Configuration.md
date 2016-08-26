@@ -45,28 +45,8 @@ The number of connections to our relational database server to make available. T
 The path, relative to the process working directory that we place our jobs under. Upon launch, the QPush server will 'require' all the files within this folder - as well as all its subfolders. This is only required for QPush servers.
 
 ####workers
-The number of workers to fork for our server. Each fork runs as a different process. This is only required for QPush servers. This must be an Array of WorkerConfig objects.
+The workers to fork for our server. Each fork runs as a different process. This is only required for QPush servers. This must be an Array of WorkerConfig objects. 
 
-####queue_threads
-Within each worker, a number of threads are created. When a job is first queued, it is placed in a general queue. The general queue will determine the job priority, start time, etc, and reposition it in the appropriate place. This is only required for QPush servers.
+Please read the [Worker Configuration](https://github.com/nsweeting/qpush/wiki/Worker-Configuration) section for details on how to do this.
 
-####perform_threads
-The perform threads will take jobs by their priority and run them. This is only required for QPush servers.
 
-####delay_threads
-The delay threads will take jobs that have been delayed, and re-queue them once their delayed time has been met. 
-This is only required for QPush servers.
-
-####namespace
-The namespace to watch for jobs within. Using namespaces means we could run multiple QPush servers with the same redis server - but each running separate jobs. 
-
-For instance, we could run a QPush server dedicated solely to sending emails. We could provide this server with the 'mail' namespace.
-
-When we queue a new job, we would have to provide the namespace we want to use. For example:
-
-```ruby
-QPush.job(klass: 'MailJob', namespace: 'mail')
-```
-
-####priorities
-The number of priority levels to provide. This is only required for QPush servers.
